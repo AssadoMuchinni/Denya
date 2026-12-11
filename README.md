@@ -26,6 +26,7 @@ Denya-website/
 | Home – hero (top photo)                   | `images/hero.webp`                    |
 | Home – grid of 6                          | `images/home/1.webp` … `6.webp`       |
 | Home – monochrome pair (left / right)     | `images/home/mono-left.webp` / `mono-right.webp` |
+| Home – Runway section                     | `images/home/runway.webp` (or a video, see below) |
 | Home – polaroid that grows + button       | `images/polaroids/01.webp`            |
 | Book page – big viewer                    | `images/book/01.webp` … `23.webp`     |
 | Book page – small thumbnails              | `images/book/thumbs/01.webp` … `23.webp` |
@@ -56,6 +57,16 @@ Doing it yourself in the phone browser:
 
 Use JPG files. iPhone photos can be HEIC, which most browsers cannot show:
 Settings → Camera → Formats → **Most Compatible** makes new photos JPG.
+
+## Adding the D&G runway video
+
+1. On GitHub, open the folder `images/runway`, tap **Add file → Upload files**, and upload the video.
+   Name it `dg-runway.mp4` (an .mp4 file plays on every phone and computer; keep it under about 20 MB so the page stays fast).
+2. Open `index.html`, tap the pencil, and find the line that starts with `<!-- RUNWAY:`.
+3. A few lines below it, replace the line `<img src="images/home/runway.webp" ...>` with the `<video ...>` line written inside that comment.
+4. Commit. The video plays silently on a loop; visitors can turn the sound on with its controls.
+
+To use a runway photo instead, upload it and change only the `src="..."` in that `<img>` line.
 
 ## Changing text
 

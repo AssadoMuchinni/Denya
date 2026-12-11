@@ -66,7 +66,7 @@
   <!-- MONOCHROME PAIR: images/home/mono-left.webp (left) and images/home/mono-right.webp (right) -->
   <section class="pair" data-pair aria-label="Monochrome">
     <div class="pair-cell">
-      <img src="images/home/mono-left.webp" alt="Portrait in a black sweater" data-pair-img="1" decoding="async">
+      <img src="images/home/mono-left.webp" alt="Black and white, shirtless beside a boat hull" data-pair-img="1" decoding="async">
       <div class="scrim" aria-hidden="true"></div>
       <div class="pair-caption">
         <h2 class="caption-title">Monochrome:</h2>
@@ -76,6 +76,20 @@
     </div>
     <div class="pair-cell" style="background:#d8d8d8">
       <img src="images/home/mono-right.webp" alt="Black and white, reaching up to a boat hull" data-pair-img="-1" decoding="async">
+    </div>
+  </section>
+
+  <!-- RUNWAY: to show the D&G runway video, put the file at images/runway/dg-runway.mp4
+       and replace the <img ...> line below with this one line:
+       <video src="images/runway/dg-runway.mp4" poster="images/home/runway.webp" autoplay muted loop playsinline controls preload="metadata"></video>
+       (a photo works too: just change the src of the <img> line) -->
+  <section class="runway" aria-label="Runway">
+    <div class="runway-head" data-reveal>
+      <h2 class="caption-title">Runway:</h2>
+      <p class="caption-text">Dolce &amp; Gabbana.</p>
+    </div>
+    <div class="runway-media" data-reveal data-delay="0.15">
+      <img src="images/home/runway.webp" alt="Denya on the runway" loading="lazy" decoding="async">
     </div>
   </section>
 

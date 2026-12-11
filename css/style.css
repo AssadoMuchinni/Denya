@@ -310,3 +310,13 @@ button { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   [data-reveal], .pair-cell img, .pol-frame { transform: none !important; opacity: 1 !important; }
 }
+
+/* ---------- Home: runway (after the monochrome pair) ---------- */
+.runway { background: var(--dark); color: #fff; padding: 96px var(--pad) 120px; }
+.runway-head { max-width: 1100px; margin: 0 auto 40px; display: flex; flex-direction: column; gap: 10px; }
+.runway-media { max-width: 1100px; margin: 0 auto; display: flex; justify-content: center; }
+.runway-media img, .runway-media video {
+  display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; background: #000;
+}
+.runway-media video { width: 100%; }
+@media (max-width: 760px) { .runway { padding: 64px var(--pad) 80px; } .runway-media img, .runway-media video { max-height: none; width: 100%; } }
