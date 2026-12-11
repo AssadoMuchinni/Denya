@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Denya — Polaroids</title>
+  <meta name="description" content="Denya — polaroids and measurements.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,900;1,8..60,400&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-polaroids" id="top">
+  <!-- Full-screen menu (opened by the ☰ button) -->
+  <div class="menu-overlay" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+    <button type="button" class="menu-close" data-menu-close aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2l16 16M18 2L2 18"/></svg></button>
+    <nav aria-label="Menu">
+      <a href="index.html">Home</a>
+      <a href="book.html">Book</a>
+      <a href="polaroids.html">Polaroids</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+  <header class="site-header site-header--light">
+    <div><button type="button" class="menu-btn" data-menu-open aria-label="Open menu"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h22"/></svg></button></div>
+    <a class="wordmark" href="index.html">Denya</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="book.html">Book</a>
+      <a href="polaroids.html" aria-current="page">Polaroids</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- COMP CARD: measurements on the side, polaroids beside them -->
+  <section class="comp">
+    <aside class="comp-card" aria-label="Measurements">
+      <div>
+        <h1 class="comp-name">Denya</h1>
+        <p class="comp-sub">Polaroids · Updated [Month Year]</p>
+      </div>
+      <table class="measures">
+        <caption class="visually-hidden">Measurements</caption>
+        <tbody>
+          <tr><th scope="row">Height</th><td>6'3" // 189 cm</td></tr>
+          <tr><th scope="row">Chest</th><td>97 cm</td></tr>
+          <tr><th scope="row">Waist</th><td>80 cm</td></tr>
+          <tr><th scope="row">Hips</th><td>100 cm</td></tr>
+          <tr><th scope="row">Shoe</th><td>44</td></tr>
+          <tr><th scope="row">Eyes</th><td>Blue</td></tr>
+          <tr><th scope="row">Hair</th><td>Brown</td></tr>
+        </tbody>
+      </table>
+      <a class="ig-link" href="https://instagram.com/denyaissad" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg> @denyaissad</a>
+    </aside>
+
+    <div class="pol-grid">
+      <div class="tile" data-reveal data-delay="0.00"><img src="images/polaroids/01.jpg" alt="Polaroid, front" loading="lazy"></div>
+      <div class="tile" data-reveal data-delay="0.12"><img src="images/polaroids/02.jpg" alt="Polaroid, shirtless" loading="lazy"></div>
+      <div class="tile" data-reveal data-delay="0.00"><img src="images/polaroids/03.jpg" alt="Polaroid, side" loading="lazy"></div>
+      <div class="tile" data-reveal data-delay="0.12"><img src="images/polaroids/04.jpg" alt="Polaroid, full length" loading="lazy"></div>
+      <div class="tile" data-reveal data-delay="0.00"><img src="images/polaroids/05.jpg" alt="Polaroid, profile" loading="lazy"></div>
+    </div>
+  </section>
+
+  <footer class="footer-simple">
+    <span>© 2026 Denya</span>
+    <a href="https://instagram.com/denyaissad" target="_blank" rel="noopener">@denyaissad</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

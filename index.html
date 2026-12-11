@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Denya — Model</title>
+  <meta name="description" content="Denya — model based in Tel Aviv. Book, polaroids and measurements.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,900;1,8..60,400&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-home" id="top">
+  <!-- Full-screen menu (opened by the ☰ button) -->
+  <div class="menu-overlay" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+    <button type="button" class="menu-close" data-menu-close aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2l16 16M18 2L2 18"/></svg></button>
+    <nav aria-label="Menu">
+      <a href="index.html">Home</a>
+      <a href="book.html">Book</a>
+      <a href="polaroids.html">Polaroids</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+
+  <!-- HERO: full-width photo, caption bottom-left. To change the photo, replace images/book/17.jpg -->
+  <section class="hero">
+    <img class="hero-img" data-parallax="hero" src="images/book/17.jpg" alt="Denya, close-up portrait in a black sweater">
+    <div class="scrim" aria-hidden="true"></div>
+  <header class="site-header site-header--overlay">
+    <div><button type="button" class="menu-btn" data-menu-open aria-label="Open menu"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h22"/></svg></button></div>
+    <a class="wordmark" href="index.html">Denya</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="book.html">Book</a>
+      <a href="polaroids.html">Polaroids</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+    <div class="hero-caption">
+      <h1 class="caption-title">Denya:</h1>
+      <p class="caption-text">Model based in Tel Aviv. Book, work and polaroids — everything a casting needs, in one place.</p>
+      <a class="caption-link" href="book.html">View book</a>
+    </div>
+  </section>
+
+  <!-- BOOK GRID: the first six book photos (images/book/01.jpg – 06.jpg) -->
+  <section class="book-grid" aria-label="Selected photos">
+    <div class="grid-3">
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.00"><img src="images/book/01.jpg" alt="Legs up against a blue sky" loading="lazy"></a>
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.18"><img src="images/book/02.jpg" alt="Seated with a wooden tennis racket" loading="lazy"></a>
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.36"><img src="images/book/03.jpg" alt="Leaning on a tennis net under palm trees" loading="lazy"></a>
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.00"><img src="images/book/04.jpg" alt="Standing on a tennis court with a ball basket" loading="lazy"></a>
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.18"><img src="images/book/05.jpg" alt="Mid-jump with a water bottle against a blue sky" loading="lazy"></a>
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.36"><img src="images/book/06.jpg" alt="Close-up in an orange shirt, warm light" loading="lazy"></a>
+    </div>
+  </section>
+
+  <!-- MONOCHROME PAIR: images/book/13.jpg (left) and images/book/12.jpg (right) -->
+  <section class="pair" data-pair aria-label="Monochrome">
+    <div class="pair-cell">
+      <img src="images/book/13.jpg" alt="Black and white, shirtless beside a boat hull" data-pair-img="1" loading="lazy">
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="pair-caption">
+        <h2 class="caption-title">Monochrome:</h2>
+        <p class="caption-text">A black-and-white series shot between the boats at the harbour.</p>
+        <a class="caption-link" href="book.html">View series</a>
+      </div>
+    </div>
+    <div class="pair-cell" style="background:#d8d8d8">
+      <img src="images/book/12.jpg" alt="Black and white, reaching up against a white hull" data-pair-img="-1" loading="lazy">
+    </div>
+  </section>
+
+  <!-- POLAROIDS TEASER: images/polaroids/01.jpg grows and turns black and white as you scroll -->
+  <section class="pol-teaser" aria-label="Polaroids">
+    <div class="pol-stage" data-pol>
+      <div class="pol-frame"><img src="images/polaroids/01.jpg" alt="Denya, polaroid, front" loading="lazy"></div>
+      <a class="pol-btn" href="polaroids.html">Polaroids</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-cta" data-reveal>
+      <p class="label">Contact</p>
+      <h2 class="footer-title">For bookings and castings, send the brief.</h2>
+      <a class="btn-outline" href="mailto:daniel2303sa@gmail.com">Send a request</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <span class="col-label">Contact</span>
+        <a href="mailto:daniel2303sa@gmail.com">daniel2303sa@gmail.com</a>
+        <a href="tel:+972545560296">+972 54 556 0296</a>
+      </div>
+      <div class="footer-col">
+        <span class="col-label">Instagram</span>
+        <a href="https://instagram.com/denyaissad" target="_blank" rel="noopener">@denyaissad</a>
+      </div>
+      <div class="footer-col">
+        <span class="col-label">Based in</span>
+        <span>Tel Aviv</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Daniel Sadovnikov</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

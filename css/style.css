@@ -1,0 +1,287 @@
+/* =========================================================
+   DENYA — model portfolio
+   One stylesheet for all three pages.
+   ========================================================= */
+
+/* ---------- 1. Colours and fonts (change them here) ---------- */
+:root {
+  --ink: #000000;        /* main text on white */
+  --paper: #ffffff;      /* white pages */
+  --tile: #ededed;       /* grey behind photos while they load */
+  --grey: #4d4d4d;       /* secondary text on white */
+  --line: #cfcfcf;       /* thin lines on white */
+  --dark: #0a0a0a;       /* book page + footer background */
+  --cream: #f5f2ee;      /* text on dark */
+  --muted: #a39e97;      /* secondary text on dark */
+  --rule-dark: #2a2725;  /* thin lines on dark */
+
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Instrument Sans", Arial, sans-serif;
+  --pad: 32px;           /* page side padding */
+}
+
+/* ---------- 2. Basics ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--serif);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+a:hover { opacity: .65; }
+button { font: inherit; color: inherit; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* small uppercase labels (Yarden style) */
+.label {
+  margin: 0;
+  font-size: 11px; font-weight: 600; letter-spacing: 3.3px; text-transform: uppercase;
+}
+
+/* ---------- 3. Header (same on every page) ---------- */
+.site-header {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 24px;
+  padding: 14px var(--pad);
+}
+.site-header--overlay { position: absolute; top: 0; left: 0; right: 0; z-index: 3; color: #fff; }
+.site-header--light { border-bottom: 1px solid #e4e4e4; }
+.site-header--dark { border-bottom: 1px solid var(--rule-dark); color: var(--cream); }
+
+.menu-btn {
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: flex-start;
+  background: none; border: 0; padding: 0; cursor: pointer; color: inherit;
+}
+.wordmark {
+  font-weight: 900; font-size: 22px; letter-spacing: -0.66px; text-transform: uppercase;
+  text-decoration: none; text-align: center; white-space: nowrap;
+}
+.site-nav {
+  display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px 22px;
+  font-family: var(--sans); font-size: 13px; font-weight: 500; text-transform: uppercase;
+}
+.site-nav a { text-decoration: none; padding: 12px 0; }
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
+
+@media (max-width: 760px) {
+  .site-header { grid-template-columns: auto 1fr; }
+  .site-nav { grid-column: 1 / -1; justify-content: flex-start; }
+  :root { --pad: 20px; }
+}
+
+/* full-screen menu opened by the ☰ button */
+.menu-overlay {
+  position: fixed; inset: 0; z-index: 50; background: var(--dark); color: var(--cream);
+  display: flex; flex-direction: column; padding: 14px var(--pad) 48px;
+}
+.menu-overlay[hidden] { display: none; }
+.menu-overlay nav {
+  margin: auto 0; display: flex; flex-direction: column; gap: 8px;
+}
+.menu-overlay nav a {
+  font-weight: 900; font-size: clamp(40px, 8vw, 96px); line-height: 1.05;
+  letter-spacing: -0.03em; text-transform: uppercase; text-decoration: none;
+}
+.menu-close {
+  align-self: flex-start; width: 44px; height: 44px; background: none; border: 0; padding: 0;
+  color: inherit; cursor: pointer; display: flex; align-items: center;
+}
+
+/* ---------- 4. Home: hero (Magugu) ---------- */
+.hero { position: relative; height: 880px; max-height: 100vh; max-height: 100svh; min-height: 560px; overflow: hidden; background: #1a1a1a; }
+.hero-img {
+  position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 160px);
+  object-fit: cover; object-position: center 28%; will-change: transform;
+}
+.scrim {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+  background: linear-gradient(to top, rgba(0,0,0,.5), rgba(0,0,0,0));
+}
+.hero-caption {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: 40px; max-width: 520px;
+  color: #fff; display: flex; flex-direction: column; gap: 10px;
+}
+.caption-title { margin: 0; font-weight: 900; font-size: 22px; line-height: 1.15; letter-spacing: -0.66px; text-transform: uppercase; }
+.caption-text { margin: 0; font-size: 15px; line-height: 1.55; }
+.caption-link {
+  align-self: flex-start; margin-top: 8px; padding: 6px 0;
+  font-weight: 900; font-size: 14px; text-transform: uppercase; text-underline-offset: 6px;
+}
+
+/* ---------- 5. Home: book grid ---------- */
+.book-grid { padding: 96px var(--pad) 112px; }
+.grid-3 {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+}
+.tile { display: block; aspect-ratio: 3 / 4; background: var(--tile); overflow: hidden; }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 6. Home: monochrome pair ---------- */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr)); }
+.pair-cell { position: relative; height: 900px; overflow: hidden; background: #2b2b2b; }
+.pair-cell img {
+  position: absolute; left: 0; top: -80px; width: 100%; height: calc(100% + 160px);
+  object-fit: cover; will-change: transform;
+}
+.pair-cell .scrim { height: 40%; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+.pair-caption {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: 40px; max-width: 460px;
+  color: #fff; display: flex; flex-direction: column; gap: 10px;
+}
+@media (max-width: 760px) { .pair-cell { height: 620px; } }
+
+/* ---------- 7. Home: polaroids teaser (grows + turns b&w on scroll) ---------- */
+.pol-teaser { padding: 24px var(--pad) 112px; }
+.pol-stage { position: relative; height: 720px; display: flex; align-items: center; justify-content: center; }
+.pol-frame {
+  width: 332px; max-width: 60%; aspect-ratio: 3 / 4; overflow: hidden; background: var(--tile);
+  transform: scale(1.5); filter: grayscale(1); will-change: transform, filter;
+}
+.pol-frame img { width: 100%; height: 100%; object-fit: cover; }
+.pol-btn {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  padding: 16px 30px; background: #fff; color: #000; text-decoration: none;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 2.6px; text-transform: uppercase;
+}
+.pol-btn:hover { opacity: 1; background: #000; color: #fff; }
+
+/* ---------- 8. Footer / contact (Yarden) ---------- */
+.site-footer {
+  background: var(--dark); color: var(--cream);
+  padding: 96px var(--pad) 28px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+.footer-cta { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.footer-title { margin: 0; max-width: 760px; text-align: center; font-weight: 400; font-size: 40px; line-height: 1.2; }
+@media (max-width: 760px) { .footer-title { font-size: 30px; } }
+.btn-outline {
+  margin-top: 12px; padding: 14px 22px; border: 1px solid var(--cream); text-decoration: none;
+  font-size: 11px; font-weight: 600; letter-spacing: 3.3px; text-transform: uppercase;
+}
+.footer-cols {
+  width: 100%; max-width: 1000px; margin-top: 64px; display: grid; gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.footer-col { display: flex; flex-direction: column; gap: 10px; }
+.footer-col .col-label { font-size: 11px; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase; color: var(--muted); }
+.footer-col a, .footer-col span:not(.col-label) { font-size: 18px; text-underline-offset: 5px; }
+.footer-bottom, .footer-simple {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase;
+}
+.footer-bottom { width: 100%; margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--rule-dark); color: var(--muted); }
+.footer-bottom a, .footer-simple a { text-decoration: none; padding: 4px 0; }
+.footer-simple { padding: 22px var(--pad) 28px; border-top: 1px solid #e4e4e4; color: var(--grey); }
+.page-book .footer-simple { border-top-color: var(--rule-dark); color: var(--muted); }
+
+/* ---------- 9. Book page (dark, Yarden) ---------- */
+.page-book { background: var(--dark); color: var(--cream); }
+.book-intro { padding: 64px var(--pad) 40px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.tabs {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 48px;
+  font-size: 14px; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase;
+}
+.tabs a { padding: 12px 0; color: var(--muted); text-decoration: none; }
+.tabs a[aria-current="page"] { color: var(--cream); text-decoration: underline; text-underline-offset: 8px; }
+
+.viewer { padding: 0 var(--pad) 96px; }
+.viewer-bar { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.arrow {
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+  background: none; border: 0; color: var(--cream); cursor: pointer;
+}
+.viewer-figure { margin: 28px auto 0; max-width: 1200px; }
+.viewer-figure img { width: 100%; height: 720px; object-fit: contain; }
+@media (max-width: 760px) { .viewer-figure img { height: 520px; } }
+
+.all-images { padding: 0 var(--pad) 96px; border-top: 1px solid var(--rule-dark); }
+.all-images .label { padding: 56px 0 32px; text-align: center; }
+.grid-4 {
+  display: grid; gap: 24px 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+.thumb {
+  display: block; width: 100%; padding: 0; background: none; border: 0; cursor: pointer;
+}
+.thumb span {
+  display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1a1918;
+  outline: 1px solid transparent; outline-offset: 6px;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb[aria-current="true"] span { outline-color: var(--cream); }
+
+.pill-wrap { position: sticky; bottom: 24px; display: flex; justify-content: center; padding: 0 16px 24px; pointer-events: none; z-index: 5; }
+.pill {
+  pointer-events: auto; display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px 22px;
+  padding: 6px 6px 6px 22px; background: rgba(10,10,10,.78);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(245,242,238,.18);
+}
+.pill a { font-size: 11px; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase; text-decoration: none; padding: 14px 0; }
+.pill .pill-name { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; padding: 10px 0; }
+.pill .pill-cta { padding: 13px 16px; border: 1px solid var(--cream); }
+
+/* ---------- 10. Polaroids page (comp card) ---------- */
+.comp { padding: 56px var(--pad) 112px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 64px; }
+.comp-card { flex: 1 1 300px; max-width: 360px; display: flex; flex-direction: column; gap: 28px; font-family: var(--sans); }
+.comp-name { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 40px; line-height: 1; letter-spacing: -1.2px; text-transform: uppercase; }
+.comp-sub { margin: 8px 0 0; font-size: 13px; text-transform: uppercase; color: var(--grey); }
+.measures { width: 100%; border-collapse: separate; border-spacing: 0; }
+.measures th, .measures td {
+  padding: 13px 0; vertical-align: baseline; font-size: 13px; text-transform: uppercase;
+  border-top: 1px solid #d9d9d9;
+}
+.measures tr:first-child th, .measures tr:first-child td { border-top-color: #000; }
+.measures tr:last-child th, .measures tr:last-child td { border-bottom: 1px solid #000; }
+.measures th { text-align: left; font-weight: 400; width: 45%; }
+.measures td { text-align: right; font-weight: 700; }
+.ig-link { align-self: flex-start; display: flex; align-items: center; gap: 10px; padding: 10px 0; font-size: 13px; font-weight: 700; text-transform: uppercase; text-decoration: none; }
+.pol-grid {
+  flex: 999 1 560px; min-width: 0; max-width: 672px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+}
+
+/* ---------- 11. Phone layout (screens up to 760px wide) ---------- */
+@media (max-width: 760px) {
+  /* home */
+  .hero-caption { bottom: 28px; }
+  .book-grid { padding: 40px var(--pad) 64px; }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pol-teaser { padding: 8px var(--pad) 64px; }
+  .pol-stage { height: 480px; }
+  .pol-frame { max-width: 62%; }
+  .site-footer { padding: 72px var(--pad) 24px; }
+  .footer-cols { margin-top: 44px; gap: 24px; }
+  .footer-bottom { margin-top: 48px; }
+
+  /* book */
+  .book-intro { padding: 40px var(--pad) 24px; gap: 20px; }
+  .tabs { gap: 4px 28px; font-size: 13px; }
+  .viewer { padding-bottom: 56px; }
+  .viewer-figure { margin-top: 16px; }
+  .viewer-figure img { height: auto; max-height: 70vh; max-height: 70svh; }
+  .all-images { padding-bottom: 56px; }
+  .all-images .label { padding: 40px 0 24px; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
+  .thumb span { outline-offset: 3px; }
+  .pill-wrap { display: none; }  /* the header menu does this job on phones */
+
+  /* polaroids */
+  .comp { padding: 32px var(--pad) 64px; gap: 32px; }
+  .comp-card { max-width: none; }
+  .comp-name { font-size: 34px; }
+  .pol-grid { gap: 8px; }
+}
+
+/* ---------- 12. Scroll reveal (JS adds the motion; without JS everything just shows) ---------- */
+[data-reveal] { will-change: opacity, transform; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal], .hero-img, .pair-cell img, .pol-frame { transform: none !important; opacity: 1 !important; }
+}

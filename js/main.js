@@ -1,0 +1,134 @@
+/* =========================================================
+   DENYA — the small amount of JavaScript the site needs:
+   1. the ☰ menu
+   2. scroll effects (photos rise in, parallax, the polaroid that grows)
+   3. the photo viewer on the Book page
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (r) { return 1 - Math.pow(1 - r, 3); };
+
+  /* ---------- 1. Menu ---------- */
+  var menu = document.getElementById('menu');
+  document.querySelectorAll('[data-menu-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!menu) { return; }
+      menu.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var first = menu.querySelector('a, button');
+      if (first) { first.focus(); }
+    });
+  });
+  function closeMenu() {
+    if (!menu || menu.hidden) { return; }
+    menu.hidden = true;
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-menu-close]').forEach(function (btn) { btn.addEventListener('click', closeMenu); });
+  if (menu) {
+    menu.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); } });
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+  }
+
+  /* ---------- 2. Scroll effects ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  var hero = document.querySelector('[data-parallax="hero"]');
+  var pair = document.querySelector('[data-pair]');
+  var pairImgs = pair ? pair.querySelectorAll('[data-pair-img]') : [];
+  var pol = document.querySelector('[data-pol]');
+  var polFrame = pol ? pol.querySelector('.pol-frame') : null;
+  var polBtn = pol ? pol.querySelector('.pol-btn') : null;
+
+  function update() {
+    var vh = window.innerHeight || 900;
+
+    // photos rise in as they come into view
+    reveals.forEach(function (el) {
+      var top = el.getBoundingClientRect().top;
+      var delay = parseFloat(el.getAttribute('data-delay') || '0');
+      var r = ease(clamp((vh - top) / (vh * 0.4) - delay));
+      el.style.opacity = r.toFixed(3);
+      el.style.transform = 'translateY(' + Math.round((1 - r) * 80) + 'px)';
+    });
+
+    // hero photo drifts slower than the page
+    if (hero) {
+      var y = Math.min(160, Math.max(0, window.scrollY * 0.25));
+      hero.style.transform = 'translateY(' + Math.round(y) + 'px)';
+    }
+
+    // the two black-and-white photos move against each other
+    if (pair) {
+      var pr = pair.getBoundingClientRect();
+      var sp = clamp((vh - pr.top) / (vh + pr.height));
+      pairImgs.forEach(function (img) {
+        var dir = parseFloat(img.getAttribute('data-pair-img'));
+        img.style.transform = 'translateY(' + Math.round((0.5 - sp) * 140 * dir) + 'px)';
+      });
+    }
+
+    // the polaroid: grows 50%, turns black and white, then shows the button
+    if (pol && polFrame) {
+      var r2 = pol.getBoundingClientRect();
+      var p = clamp((vh * 0.95 - (r2.top + r2.height / 2)) / (vh * 0.5));
+      var z = ease(p);
+      polFrame.style.transform = 'scale(' + (1 + 0.5 * z).toFixed(3) + ')';
+      polFrame.style.filter = 'grayscale(' + z.toFixed(3) + ')';
+      if (polBtn) {
+        var b = clamp((p - 0.6) / 0.4);
+        polBtn.style.opacity = b.toFixed(3);
+        polBtn.style.pointerEvents = b > 0.5 ? 'auto' : 'none';
+        polBtn.tabIndex = b > 0.5 ? 0 : -1;
+      }
+    }
+  }
+
+  if (!reduceMotion) {
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) { return; }
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  /* ---------- 3. Book viewer ---------- */
+  var viewerImg = document.querySelector('[data-viewer-img]');
+  var counter = document.querySelector('[data-viewer-count]');
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('[data-thumb]'));
+  if (viewerImg && thumbs.length) {
+    var idx = 0;
+    var pad = function (n) { return (n < 9 ? '0' : '') + (n + 1); };
+    var show = function (i) {
+      idx = (i + thumbs.length) % thumbs.length;
+      var t = thumbs[idx];
+      var img = t.querySelector('img');
+      viewerImg.src = img.getAttribute('src');
+      viewerImg.alt = img.getAttribute('alt') || '';
+      thumbs.forEach(function (x, k) { x.setAttribute('aria-current', k === idx ? 'true' : 'false'); });
+      if (counter) { counter.textContent = pad(idx) + ' / ' + thumbs.length; }
+    };
+    thumbs.forEach(function (t, k) {
+      t.addEventListener('click', function () {
+        show(k);
+        viewerImg.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      });
+    });
+    var prev = document.querySelector('[data-viewer-prev]');
+    var next = document.querySelector('[data-viewer-next]');
+    if (prev) { prev.addEventListener('click', function () { show(idx - 1); }); }
+    if (next) { next.addEventListener('click', function () { show(idx + 1); }); }
+    document.addEventListener('keydown', function (e) {
+      if (menu && !menu.hidden) { return; }
+      if (e.key === 'ArrowLeft') { show(idx - 1); }
+      if (e.key === 'ArrowRight') { show(idx + 1); }
+    });
+    show(0);
+  }
+})();
