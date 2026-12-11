@@ -97,7 +97,7 @@ button { font: inherit; color: inherit; }
 .hero { position: relative; height: 880px; max-height: 100vh; max-height: 100svh; min-height: 560px; overflow: hidden; background: #1a1a1a; }
 .hero-img {
   position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 160px);
-  object-fit: cover; object-position: center 28%; will-change: transform;
+  object-fit: cover; object-position: center 12%; will-change: transform;
 }
 .scrim {
   position: absolute; left: 0; right: 0; bottom: 0; height: 45%;

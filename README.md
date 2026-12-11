@@ -21,7 +21,7 @@ Denya-website/
 
 | Place on the site                         | File                                  |
 |-------------------------------------------|---------------------------------------|
-| Home – hero (top photo)                   | `images/book/17.jpg`                  |
+| Home – hero (top photo)                   | `images/hero.jpg`                     |
 | Home – grid of 6                          | `images/book/01.jpg` … `06.jpg`       |
 | Home – monochrome pair (left / right)     | `images/book/13.jpg` / `12.jpg`       |
 | Home – polaroid that grows + button       | `images/polaroids/01.jpg`             |
