@@ -68,6 +68,13 @@ Settings → Camera → Formats → **Most Compatible** makes new photos JPG.
 
 To use a runway photo instead, upload it and change only the `src="..."` in that `<img>` line.
 
+## Google and link previews
+
+- `robots.txt` and `sitemap.xml` tell Google which pages exist. If you add a page, add a line for it in `sitemap.xml`.
+- `images/meta/share.jpg` (1200×630) is the picture shown when the link is shared (WhatsApp, Instagram, iMessage). Replace it with a file of the same name and size to change it.
+- Each page's Google title and description are the `<title>` and `<meta name="description">` lines at the top of the page.
+- `favicon.ico`, `apple-touch-icon.png` and `images/meta/icon-*.png` are the icons (browser tab, iPhone home screen).
+
 ## Changing text
 
 Open the `.html` file in any text editor (VS Code, TextEdit in plain-text mode) and change the words.

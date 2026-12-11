@@ -158,3 +158,23 @@
     show(0);
   }
 })();
+
+/* ---------- 5. Home: phone browser bars follow the hero colour ----------
+   While the hero is on screen the page background (and the theme colour) is the sky colour,
+   so the strips behind the phone's clock and browser bar match the photo. Past the hero → white. */
+(function () {
+  var hero = document.querySelector('.hero');
+  if (!hero || !document.body.classList.contains('page-home')) return;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var past = null;
+  function check() {
+    var now = window.scrollY > hero.offsetHeight - 80;
+    if (now === past) return;
+    past = now;
+    document.body.classList.toggle('past-hero', now);
+    if (meta) meta.setAttribute('content', now ? '#ffffff' : '#a5b2c1');
+  }
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  check();
+})();
