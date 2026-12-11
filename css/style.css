@@ -110,7 +110,7 @@ button { font: inherit; color: inherit; }
 .hero-img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: center 12%;
-  opacity: 0; transition: opacity .9s ease;
+  opacity: 0; transition: opacity .5s ease;
 }
 .hero-img.is-loaded { opacity: 1; }
 /* wide screens (laptop, desktop, tablet sideways): show the whole photo at full height,

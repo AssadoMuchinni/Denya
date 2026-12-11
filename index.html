@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,900;1,8..60,400&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high">
 </head>
-<body class="page-home" id="top" data-prefetch="polaroids.html book.html images/polaroids/01.jpg images/polaroids/02.jpg images/polaroids/03.jpg images/polaroids/04.jpg images/polaroids/05.jpg images/book/thumbs/01.jpg images/book/thumbs/02.jpg images/book/thumbs/03.jpg images/book/thumbs/04.jpg images/book/thumbs/05.jpg images/book/thumbs/06.jpg images/book/thumbs/07.jpg images/book/thumbs/08.jpg images/book/01.jpg">
+<body class="page-home" id="top" data-prefetch="polaroids.html images/polaroids/01.webp images/polaroids/02.webp images/polaroids/03.webp images/polaroids/04.webp images/polaroids/05.webp book.html images/book/thumbs/01.webp images/book/thumbs/02.webp images/book/thumbs/03.webp images/book/thumbs/04.webp images/book/01.webp">
   <!-- Full-screen menu (opened by the ☰ button) -->
   <div class="menu-overlay" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
     <button type="button" class="menu-close" data-menu-close aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2l16 16M18 2L2 18"/></svg></button>
@@ -24,10 +24,10 @@
   </div>
 
   <!-- HERO: fills the screen. The background is a tiny blurred copy of the photo (shows instantly),
-       then the sharp photo fades in. To change the photo, replace images/hero.jpg
+       then the sharp photo fades in. To change the photo, replace images/hero.webp
        (and ask Claude to regenerate the tiny blurred copy, or delete the style="..." part). -->
   <section class="hero" style="background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAkABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDs2t/ao2t/aqh8Wab6Sf8AfNNPivTfST/vmn7VC9myy1t7UVTPirTfST/vmin7VC9mzi9zdnH50Zm7Ov51irOo9alW5UdzXFynZzGt/pXZl/Ois5bxB/FRS5WO6GxWkJ6rVyLT7c9UooptgkXItKtG6x0UUVm2y7I//9k=)">
-    <img class="hero-img" src="images/hero.jpg" width="1024" height="1536" alt="Denya in a beige shirt walking through a dry field" fetchpriority="high" decoding="async" onload="this.classList.add('is-loaded')">
+    <img class="hero-img" src="images/hero.webp" width="1024" height="1536" alt="Denya in a beige shirt walking through a dry field" fetchpriority="high" decoding="async" onload="this.classList.add('is-loaded')">
     <div class="scrim" aria-hidden="true"></div>
   <header class="site-header site-header--overlay">
     <button type="button" class="menu-btn" data-menu-open aria-label="Open menu"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h22"/></svg></button>
@@ -45,28 +45,28 @@
     </div>
   </section>
 
-  <!-- BOOK GRID: the first six book photos (images/book/01.jpg – 06.jpg) -->
+  <!-- HOME GRID: images/home/1.webp – 6.webp (see README to swap them from a phone) -->
   <section class="book-grid" aria-label="Selected photos">
     <div class="grid-3">
       <!-- GRID PHOTO 1 -->
-      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.00"><img src="images/home/1.jpg" alt="Denya" decoding="async"></a>
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.00"><img src="images/home/1.webp" alt="Denya" decoding="async"></a>
       <!-- GRID PHOTO 2 -->
-      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.18"><img src="images/home/2.jpg" alt="Denya" decoding="async"></a>
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.18"><img src="images/home/2.webp" alt="Denya" decoding="async"></a>
       <!-- GRID PHOTO 3 -->
-      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.36"><img src="images/home/3.jpg" alt="Denya" decoding="async"></a>
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.36"><img src="images/home/3.webp" alt="Denya" decoding="async"></a>
       <!-- GRID PHOTO 4 -->
-      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.00"><img src="images/home/4.jpg" alt="Denya" decoding="async"></a>
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.00"><img src="images/home/4.webp" alt="Denya" decoding="async"></a>
       <!-- GRID PHOTO 5 -->
-      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.18"><img src="images/home/5.jpg" alt="Denya" decoding="async"></a>
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.18"><img src="images/home/5.webp" alt="Denya" decoding="async"></a>
       <!-- GRID PHOTO 6 -->
-      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.36"><img src="images/home/6.jpg" alt="Denya" decoding="async"></a>
+      <a class="tile" href="book.html" aria-label="Open the book" data-reveal data-delay="0.36"><img src="images/home/6.webp" alt="Denya" decoding="async"></a>
     </div>
   </section>
 
-  <!-- MONOCHROME PAIR: images/book/13.jpg (left) and images/book/12.jpg (right) -->
+  <!-- MONOCHROME PAIR: images/home/mono-left.webp (left) and images/home/mono-right.webp (right) -->
   <section class="pair" data-pair aria-label="Monochrome">
     <div class="pair-cell">
-      <img src="images/book/13.jpg" alt="Black and white, shirtless beside a boat hull" data-pair-img="1" decoding="async">
+      <img src="images/home/mono-left.webp" alt="Black and white, shirtless beside a boat hull" data-pair-img="1" decoding="async">
       <div class="scrim" aria-hidden="true"></div>
       <div class="pair-caption">
         <h2 class="caption-title">Monochrome:</h2>
@@ -75,14 +75,14 @@
       </div>
     </div>
     <div class="pair-cell" style="background:#d8d8d8">
-      <img src="images/book/12.jpg" alt="Black and white, reaching up against a white hull" data-pair-img="-1" decoding="async">
+      <img src="images/home/mono-right.webp" alt="Black and white, reaching up against a white hull" data-pair-img="-1" decoding="async">
     </div>
   </section>
 
-  <!-- POLAROIDS TEASER: images/polaroids/01.jpg grows and turns black and white as you scroll -->
+  <!-- POLAROIDS TEASER: images/polaroids/01.webp grows and turns black and white as you scroll -->
   <section class="pol-teaser" aria-label="Polaroids">
     <div class="pol-stage" data-pol>
-      <div class="pol-frame"><img src="images/polaroids/01.jpg" alt="Denya, polaroid, front" decoding="async"></div>
+      <div class="pol-frame"><img src="images/polaroids/01.webp" alt="Denya, polaroid, front" decoding="async"></div>
       <a class="pol-btn" href="polaroids.html">Polaroids</a>
     </div>
   </section>
@@ -92,12 +92,12 @@
     <div class="footer-cta" data-reveal>
       <p class="label">Contact</p>
       <h2 class="footer-title">For bookings and castings, send the brief.</h2>
-      <a class="btn-outline" href="mailto:daniel2303sa@gmail.com">Send a request</a>
+      <a class="btn-outline" href="mailto:ronghelfan22@gmail.com">Send a request</a>
     </div>
     <div class="footer-cols">
       <div class="footer-col">
         <span class="col-label">Contact</span>
-        <a href="mailto:daniel2303sa@gmail.com">daniel2303sa@gmail.com</a>
+        <a href="mailto:ronghelfan22@gmail.com">ronghelfan22@gmail.com</a>
         <a href="tel:+972545560296">+972 54 556 0296</a>
       </div>
       <div class="footer-col">

@@ -13,25 +13,27 @@ Denya-website/
 ├── css/style.css     All colours, fonts and layout (colours are at the top)
 ├── js/main.js        Menu, scroll effects, book viewer
 └── images/
-    ├── hero.jpg      the big photo at the top of Home
-    ├── home/         1.jpg … 6.jpg   (the grid of 6 on Home)
-    ├── book/         01.jpg … 23.jpg (+ thumbs/ = small copies for the grid)
-    └── polaroids/    01.jpg … 05.jpg
+    ├── hero.webp     the big photo at the top of Home
+    ├── home/         1.webp … 6.webp (grid of 6) + mono-left/right.webp
+    ├── book/         01.webp … 23.webp (+ thumbs/ = small copies for the grid)
+    └── polaroids/    01.webp … 05.webp
 ```
 
 ## Which photo goes where
 
 | Place on the site                         | File                                  |
 |-------------------------------------------|---------------------------------------|
-| Home – hero (top photo)                   | `images/hero.jpg`                     |
-| Home – grid of 6                          | `images/home/1.jpg` … `6.jpg`         |
-| Home – monochrome pair (left / right)     | `images/book/13.jpg` / `12.jpg`       |
-| Home – polaroid that grows + button       | `images/polaroids/01.jpg`             |
-| Book page – big viewer                    | `images/book/01.jpg` … `23.jpg`       |
-| Book page – small thumbnails              | `images/book/thumbs/01.jpg` … `23.jpg`|
-| Polaroids page                            | `images/polaroids/01.jpg` … `05.jpg`  |
+| Home – hero (top photo)                   | `images/hero.webp`                    |
+| Home – grid of 6                          | `images/home/1.webp` … `6.webp`       |
+| Home – monochrome pair (left / right)     | `images/home/mono-left.webp` / `mono-right.webp` |
+| Home – polaroid that grows + button       | `images/polaroids/01.webp`            |
+| Book page – big viewer                    | `images/book/01.webp` … `23.webp`     |
+| Book page – small thumbnails              | `images/book/thumbs/01.webp` … `23.webp` |
+| Polaroids page                            | `images/polaroids/01.webp` … `05.webp` |
 
 ## Changing a photo
+
+Photos are saved as WebP (a newer format, about a third smaller than JPG). JPG files work too.
 
 1. Export your new photo as JPG, at least 1366 × 2048 pixels (portrait).
 2. Give it the exact name of the file it replaces, for example `07.jpg`.
@@ -49,7 +51,7 @@ Doing it yourself in the phone browser:
 1. Open github.com/AssadoMuchinni/Denya/tree/main/images/home
 2. Tap **Add file → Upload files**, pick the photo, tap **Commit changes**. Note its file name (e.g. `IMG_4821.jpg`).
 3. Open `index.html` in the repository, tap the **pencil** (Edit).
-4. Find the comment `GRID PHOTO 3` (for slot 3). On the line under it, change `images/home/3.jpg` to `images/home/IMG_4821.jpg`.
+4. Find the comment `GRID PHOTO 3` (for slot 3). On the line under it, change `images/home/3.webp` to `images/home/IMG_4821.jpg`.
 5. Tap **Commit changes**. The live site updates in about a minute.
 
 Use JPG files. iPhone photos can be HEIC, which most browsers cannot show:
