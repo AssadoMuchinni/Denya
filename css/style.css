@@ -97,7 +97,8 @@ button { font: inherit; color: inherit; }
 /* ---------- 4. Home: hero (Magugu) ---------- */
 .hero {
   position: relative; overflow: hidden;
-  height: 100vh; height: 100lvh; min-height: 520px;   /* the full screen, including the strip behind the phone browser's bars */
+  height: 100vh; height: 100lvh;                      /* the full screen, including the strip behind the phone browser's bars */
+  min-height: 520px;
   background-color: #7e7268;                          /* the photo's average colour */
   background-size: 100% 100%;                         /* stretched: sky colours stay at the top, field at the bottom */
 }
@@ -328,8 +329,9 @@ button { font: inherit; color: inherit; }
 body.page-home { background: #a5b2c1; transition: background-color .3s ease; }
 body.page-home.past-hero { background: var(--paper); }
 :where(body.page-home > section, body.page-home > footer) { background-color: var(--paper); }
-/* keep the caption above the browser's bottom bar (100lvh − 100svh = the bar's height) */
-@supports (height: 100lvh) {
-  .hero-caption { bottom: calc(40px + 100lvh - 100svh); }
-  @media (max-width: 760px) { .hero-caption { bottom: calc(28px + 100lvh - 100svh); } }
+/* Phones: the hero also reaches under the browser's bottom bar (about 90px on iPhone Safari).
+   --hero-extra = how far below the visible area the hero goes; the caption is lifted by the same amount. */
+@media (hover: none) and (pointer: coarse) {
+  .hero { --hero-extra: max(100lvh - 100svh, 90px); height: calc(100svh + var(--hero-extra)); }
+  .hero-caption { bottom: calc(28px + var(--hero-extra)); }
 }
