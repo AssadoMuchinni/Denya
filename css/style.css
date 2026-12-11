@@ -47,31 +47,32 @@ button { font: inherit; color: inherit; }
 
 /* ---------- 3. Header (same on every page) ---------- */
 .site-header {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 24px;
-  padding: 14px var(--pad);
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  padding: 14px var(--pad) 6px;
 }
 .site-header--overlay { position: absolute; top: 0; left: 0; right: 0; z-index: 3; color: #fff; }
 .site-header--light { border-bottom: 1px solid #e4e4e4; }
 .site-header--dark { border-bottom: 1px solid var(--rule-dark); color: var(--cream); }
 
 .menu-btn {
+  position: absolute; left: var(--pad); top: 14px;
   width: 44px; height: 44px; display: flex; align-items: center; justify-content: flex-start;
   background: none; border: 0; padding: 0; cursor: pointer; color: inherit;
 }
 .wordmark {
+  display: block; padding: 10px 0 2px;
   font-weight: 900; font-size: 22px; letter-spacing: -0.66px; text-transform: uppercase;
   text-decoration: none; text-align: center; white-space: nowrap;
 }
 .site-nav {
-  display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px 22px;
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0 24px;
   font-family: var(--sans); font-size: 13px; font-weight: 500; text-transform: uppercase;
 }
-.site-nav a { text-decoration: none; padding: 12px 0; }
+.site-nav a { text-decoration: none; padding: 10px 0; }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
 
 @media (max-width: 760px) {
-  .site-header { grid-template-columns: auto 1fr; }
-  .site-nav { grid-column: 1 / -1; justify-content: flex-start; }
   :root { --pad: 20px; }
 }
 
@@ -94,17 +95,41 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- 4. Home: hero (Magugu) ---------- */
-.hero { position: relative; height: 880px; max-height: 100vh; max-height: 100svh; min-height: 560px; overflow: hidden; background: #1a1a1a; }
-.hero-img {
-  position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 160px);
-  object-fit: cover; object-position: center 12%; will-change: transform;
+.hero {
+  position: relative; overflow: hidden;
+  height: 100vh; height: 100svh; min-height: 520px;   /* exactly one screen */
+  background-color: #7e7268;                          /* the photo's average colour */
+  background-size: 100% 100%;                         /* stretched: sky colours stay at the top, field at the bottom */
 }
+/* a blurred copy of the photo fills the whole screen with its colours */
+.hero::before {
+  content: ""; position: absolute; inset: -60px;
+  background-image: inherit; background-size: 100% 100%;
+  filter: blur(40px);
+}
+.hero-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 12%;
+  opacity: 0; transition: opacity .9s ease;
+}
+.hero-img.is-loaded { opacity: 1; }
+/* wide screens (laptop, desktop, tablet sideways): show the whole photo at full height,
+   centred, with its left and right edges fading softly into the colour fill */
+@media (min-aspect-ratio: 3/4) {
+  .hero-img {
+    left: 50%; right: auto; width: auto; max-width: none; height: 100%;
+    aspect-ratio: 1024 / 1536; transform: translateX(-50%); object-fit: cover;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24%, #000 76%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 24%, #000 76%, transparent 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .hero-img { transition: none; } }
 .scrim {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+  position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 45%;
   background: linear-gradient(to top, rgba(0,0,0,.5), rgba(0,0,0,0));
 }
 .hero-caption {
-  position: absolute; left: var(--pad); right: var(--pad); bottom: 40px; max-width: 520px;
+  position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: 40px; max-width: 520px;
   color: #fff; display: flex; flex-direction: column; gap: 10px;
 }
 .caption-title { margin: 0; font-weight: 900; font-size: 22px; line-height: 1.15; letter-spacing: -0.66px; text-transform: uppercase; }
@@ -132,7 +157,7 @@ button { font: inherit; color: inherit; }
 }
 .pair-cell .scrim { height: 40%; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0)); }
 .pair-caption {
-  position: absolute; left: var(--pad); right: var(--pad); bottom: 40px; max-width: 460px;
+  position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: 40px; max-width: 460px;
   color: #fff; display: flex; flex-direction: column; gap: 10px;
 }
 @media (max-width: 760px) { .pair-cell { height: 620px; } }
@@ -283,5 +308,5 @@ button { font: inherit; color: inherit; }
 [data-reveal] { will-change: opacity, transform; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  [data-reveal], .hero-img, .pair-cell img, .pol-frame { transform: none !important; opacity: 1 !important; }
+  [data-reveal], .pair-cell img, .pol-frame { transform: none !important; opacity: 1 !important; }
 }

@@ -13,7 +13,9 @@ Denya-website/
 ├── css/style.css     All colours, fonts and layout (colours are at the top)
 ├── js/main.js        Menu, scroll effects, book viewer
 └── images/
-    ├── book/         01.jpg … 23.jpg
+    ├── hero.jpg      the big photo at the top of Home
+    ├── home/         1.jpg … 6.jpg   (the grid of 6 on Home)
+    ├── book/         01.jpg … 23.jpg (+ thumbs/ = small copies for the grid)
     └── polaroids/    01.jpg … 05.jpg
 ```
 
@@ -22,10 +24,11 @@ Denya-website/
 | Place on the site                         | File                                  |
 |-------------------------------------------|---------------------------------------|
 | Home – hero (top photo)                   | `images/hero.jpg`                     |
-| Home – grid of 6                          | `images/book/01.jpg` … `06.jpg`       |
+| Home – grid of 6                          | `images/home/1.jpg` … `6.jpg`         |
 | Home – monochrome pair (left / right)     | `images/book/13.jpg` / `12.jpg`       |
 | Home – polaroid that grows + button       | `images/polaroids/01.jpg`             |
-| Book page – viewer and all thumbnails     | `images/book/01.jpg` … `23.jpg`       |
+| Book page – big viewer                    | `images/book/01.jpg` … `23.jpg`       |
+| Book page – small thumbnails              | `images/book/thumbs/01.jpg` … `23.jpg`|
 | Polaroids page                            | `images/polaroids/01.jpg` … `05.jpg`  |
 
 ## Changing a photo
@@ -37,6 +40,20 @@ Denya-website/
 
 Adding a 24th book photo: put `24.jpg` in `images/book/`, then in `book.html`
 copy the last `<button class="thumb" …>` line and change `23` to `24` in it (twice).
+
+## Changing the 6 Home photos from your phone
+
+Easiest: send the photos to Claude in the chat and say which slot (1–6).
+
+Doing it yourself in the phone browser:
+1. Open github.com/AssadoMuchinni/Denya/tree/main/images/home
+2. Tap **Add file → Upload files**, pick the photo, tap **Commit changes**. Note its file name (e.g. `IMG_4821.jpg`).
+3. Open `index.html` in the repository, tap the **pencil** (Edit).
+4. Find the comment `GRID PHOTO 3` (for slot 3). On the line under it, change `images/home/3.jpg` to `images/home/IMG_4821.jpg`.
+5. Tap **Commit changes**. The live site updates in about a minute.
+
+Use JPG files. iPhone photos can be HEIC, which most browsers cannot show:
+Settings → Camera → Formats → **Most Compatible** makes new photos JPG.
 
 ## Changing text
 

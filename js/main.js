@@ -98,7 +98,30 @@
     update();
   }
 
-  /* ---------- 3. Book viewer ---------- */
+  /* ---------- 3. Pre-load the other pages in the background ----------
+     After the home page has fully loaded, quietly download the Polaroids page,
+     its photos and the start of the Book, so tapping them later opens instantly.
+     Skipped when the phone is in data-saver mode. */
+  var heroImg = document.querySelector('.hero-img');
+  if (heroImg && heroImg.complete && heroImg.naturalWidth) { heroImg.classList.add('is-loaded'); }
+  var list = (document.body.getAttribute('data-prefetch') || '').split(/\s+/).filter(Boolean);
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (list.length && !saveData) {
+    window.addEventListener('load', function () {
+      var go = function () {
+        list.forEach(function (url) {
+          if (/\.html$/.test(url)) {
+            var l = document.createElement('link'); l.rel = 'prefetch'; l.href = url; document.head.appendChild(l);
+          } else {
+            (new Image()).src = url;
+          }
+        });
+      };
+      if ('requestIdleCallback' in window) { requestIdleCallback(go, { timeout: 2000 }); } else { setTimeout(go, 800); }
+    });
+  }
+
+  /* ---------- 4. Book viewer ---------- */
   var viewerImg = document.querySelector('[data-viewer-img]');
   var counter = document.querySelector('[data-viewer-count]');
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('[data-thumb]'));
@@ -109,8 +132,11 @@
       idx = (i + thumbs.length) % thumbs.length;
       var t = thumbs[idx];
       var img = t.querySelector('img');
-      viewerImg.src = img.getAttribute('src');
+      viewerImg.src = t.getAttribute('data-full') || img.getAttribute('src');
       viewerImg.alt = img.getAttribute('alt') || '';
+      // warm up the next photo so the arrows feel instant
+      var nx = thumbs[(idx + 1) % thumbs.length];
+      if (nx) { (new Image()).src = nx.getAttribute('data-full'); }
       thumbs.forEach(function (x, k) { x.setAttribute('aria-current', k === idx ? 'true' : 'false'); });
       if (counter) { counter.textContent = pad(idx) + ' / ' + thumbs.length; }
     };
