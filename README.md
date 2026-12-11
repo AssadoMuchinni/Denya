@@ -16,7 +16,7 @@ Denya-website/
     ├── hero.webp     the big photo at the top of Home
     ├── home/         1.webp … 6.webp (grid of 6) + mono-left/right.webp
     ├── book/         01.webp … 23.webp (+ thumbs/ = small copies for the grid)
-    └── polaroids/    01.webp … 05.webp
+    └── polaroids/    01.webp … 04.webp
 ```
 
 ## Which photo goes where
@@ -29,7 +29,7 @@ Denya-website/
 | Home – polaroid that grows + button       | `images/polaroids/01.webp`            |
 | Book page – big viewer                    | `images/book/01.webp` … `23.webp`     |
 | Book page – small thumbnails              | `images/book/thumbs/01.webp` … `23.webp` |
-| Polaroids page                            | `images/polaroids/01.webp` … `05.webp` |
+| Polaroids page                            | `images/polaroids/01.webp` … `04.webp` |
 
 ## Changing a photo
 
