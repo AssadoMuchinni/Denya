@@ -6,7 +6,7 @@
   <title>Book — Denya, Model</title>
   <meta name="description" content="The book of Denya, a model based in Tel Aviv: editorial, campaign and runway images.">
   <link rel="canonical" href="https://denyamodelling.com/book.html">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#ffffff">
 
   <!-- Link preview (WhatsApp, Instagram, iMessage, LinkedIn, X) -->
   <meta property="og:type" content="website">
@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,900;1,8..60,400&amp;display=swap">
-  <link rel="stylesheet" href="css/style.css?v=202612121100">
+  <link rel="stylesheet" href="css/style.css?v=202612121233">
 </head>
 <body class="page-book" id="top">
   <!-- Full-screen menu (opened by the ☰ button) -->
@@ -42,7 +42,7 @@
       <a href="index.html#contact">Contact</a>
     </nav>
   </div>
-  <header class="site-header site-header--dark">
+  <header class="site-header site-header--light">
     <button type="button" class="menu-btn" data-menu-open aria-label="Open menu"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h22"/></svg></button>
     <a class="wordmark" href="index.html">Denya</a>
     <nav class="site-nav" aria-label="Main">
@@ -52,71 +52,68 @@
     </nav>
   </header>
 
-  <section class="book-intro">
-    <h1 class="label">Portfolio</h1>
-    <nav class="tabs" aria-label="Portfolio sections">
-      <a href="book.html" aria-current="page">Book</a>
-      <a href="polaroids.html">Polaroids</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-    <!-- DOWNLOAD: the PDF is made by tools/make_pdfs.py -->
-    <a class="dl-link" href="downloads/Denya-Book.pdf" download>Download book <span>PDF ↓</span></a>
-  </section>
-
-  <!-- VIEWER: shows one photo large; arrows, thumbnails and the ← → keys change it -->
-  <section class="viewer" aria-label="Photo viewer">
-    <div class="viewer-bar">
-      <button type="button" class="arrow" data-viewer-prev aria-label="Previous image"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 6H1M6 1L1 6l5 5"/></svg></button>
-      <p class="label" data-viewer-count aria-live="polite">01 / 20</p>
-      <button type="button" class="arrow" data-viewer-next aria-label="Next image"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 6h19M14 1l5 5-5 5"/></svg></button>
+  <!-- PHOTO STRIP: swipe on a phone; arrows or the ← → keys on a computer.
+       On a computer two portrait photos are shown side by side (js/main.js pairs them).
+       To add a book photo: add images/book/NN.webp and a line in the BOOK list. -->
+  <section class="strip-wrap" aria-label="Photos">
+    <div class="strip is-active" data-strip="book" aria-label="Book">
+      <div class="slide" data-slide><img src="images/book/01.webp?v=2" width="1588" height="1800" alt="Yellow striped tee and pink shorts against a blue sky" loading="eager" fetchpriority="high" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/02.webp?v=2" width="1200" height="1800" alt="Leaping with an orange water pistol on a green hill" loading="eager" fetchpriority="high" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/03.webp?v=2" width="1200" height="1800" alt="Open pink shirt by the sea at sunset" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/04.webp?v=2" width="1024" height="683" alt="Reclining in the back seat of a car" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/05.webp?v=2" width="1200" height="1800" alt="Pink graphic tee, lying back in the sun" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/06.webp?v=2" width="854" height="1280" alt="Black sweater, laughing against a white wall" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/07.webp?v=2" width="854" height="1280" alt="Shirtless in white trousers at the boatyard" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/08.webp?v=2" width="854" height="1280" alt="Black and white, shirtless beside a boat hull" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/09.webp?v=2" width="854" height="1280" alt="Black and white, reaching up to a boat hull" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/10.webp?v=2" width="854" height="1280" alt="Portrait in a black sweater" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/11.webp?v=2" width="1280" height="854" alt="Black shirt and beanie in hard studio light" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/12.webp?v=2" width="854" height="1280" alt="Black tuxedo and bow tie" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/13.webp?v=2" width="1024" height="1536" alt="Shirtless with a scarf hood in a dry field" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/14.webp?v=2" width="1066" height="1600" alt="Black beanie and grey sweater on yellow" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/15.webp?v=2" width="1201" height="1800" alt="Black and white, arms raised in a field" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/16.webp?v=2" width="1067" height="1600" alt="Striped sweater against a tennis fence" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/17.webp?v=2" width="1066" height="1600" alt="Black and white, turtleneck and statement jewellery" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/18.webp?v=2" width="1024" height="1536" alt="Beige shirt walking through a dry field" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/19.webp?v=2" width="1067" height="1600" alt="Lying back with a wooden tennis racket" loading="lazy" decoding="async"></div>
+      <div class="slide" data-slide><img src="images/book/20.webp?v=2" width="1200" height="1800" alt="Portrait with a leopard-print scarf" loading="lazy" decoding="async"></div>
     </div>
-    <figure class="viewer-figure">
-      <img data-viewer-img src="images/book/01.webp?v=2" fetchpriority="high" decoding="async" alt="Yellow striped tee and pink shorts against a blue sky">
-    </figure>
+    <button type="button" class="strip-arrow strip-arrow--prev" data-strip-prev aria-label="Previous image"><svg width="20" height="36" viewBox="0 0 20 36" fill="none" aria-hidden="true"><polyline points="18,2 2,18 18,34" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="strip-arrow strip-arrow--next" data-strip-next aria-label="Next image"><svg width="20" height="36" viewBox="0 0 20 36" fill="none" aria-hidden="true"><polyline points="2,2 18,18 2,34" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
 
-  <!-- ALL IMAGES: one button per photo. To add a photo, copy a line and change the number -->
-  <section class="all-images" aria-label="All images">
-    <p class="label">All images</p>
-    <div class="grid-4">
-      <button type="button" class="thumb" data-thumb data-full="images/book/01.webp?v=2" data-reveal data-delay="0.00" aria-label="Show image 01"><span><img src="images/book/thumbs/01.webp?v=2" alt="Yellow striped tee and pink shorts against a blue sky" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/02.webp?v=2" data-reveal data-delay="0.12" aria-label="Show image 02"><span><img src="images/book/thumbs/02.webp?v=2" alt="Leaping with an orange water pistol on a green hill" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/03.webp?v=2" data-reveal data-delay="0.24" aria-label="Show image 03"><span><img src="images/book/thumbs/03.webp?v=2" alt="Open pink shirt by the sea at sunset" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/04.webp?v=2" data-reveal data-delay="0.36" aria-label="Show image 04"><span><img src="images/book/thumbs/04.webp?v=2" alt="Reclining in the back seat of a car" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/05.webp?v=2" data-reveal data-delay="0.00" aria-label="Show image 05"><span><img src="images/book/thumbs/05.webp?v=2" alt="Pink graphic tee, lying back in the sun" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/06.webp?v=2" data-reveal data-delay="0.12" aria-label="Show image 06"><span><img src="images/book/thumbs/06.webp?v=2" alt="Black sweater, laughing against a white wall" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/07.webp?v=2" data-reveal data-delay="0.24" aria-label="Show image 07"><span><img src="images/book/thumbs/07.webp?v=2" alt="Shirtless in white trousers at the boatyard" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/08.webp?v=2" data-reveal data-delay="0.36" aria-label="Show image 08"><span><img src="images/book/thumbs/08.webp?v=2" alt="Black and white, shirtless beside a boat hull" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/09.webp?v=2" data-reveal data-delay="0.00" aria-label="Show image 09"><span><img src="images/book/thumbs/09.webp?v=2" alt="Black and white, reaching up to a boat hull" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/10.webp?v=2" data-reveal data-delay="0.12" aria-label="Show image 10"><span><img src="images/book/thumbs/10.webp?v=2" alt="Portrait in a black sweater" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/11.webp?v=2" data-reveal data-delay="0.24" aria-label="Show image 11"><span><img src="images/book/thumbs/11.webp?v=2" alt="Black shirt and beanie in hard studio light" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/12.webp?v=2" data-reveal data-delay="0.36" aria-label="Show image 12"><span><img src="images/book/thumbs/12.webp?v=2" alt="Black tuxedo and bow tie" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/13.webp?v=2" data-reveal data-delay="0.00" aria-label="Show image 13"><span><img src="images/book/thumbs/13.webp?v=2" alt="Shirtless with a scarf hood in a dry field" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/14.webp?v=2" data-reveal data-delay="0.12" aria-label="Show image 14"><span><img src="images/book/thumbs/14.webp?v=2" alt="Black beanie and grey sweater on yellow" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/15.webp?v=2" data-reveal data-delay="0.24" aria-label="Show image 15"><span><img src="images/book/thumbs/15.webp?v=2" alt="Black and white, arms raised in a field" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/16.webp?v=2" data-reveal data-delay="0.36" aria-label="Show image 16"><span><img src="images/book/thumbs/16.webp?v=2" alt="Striped sweater against a tennis fence" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/17.webp?v=2" data-reveal data-delay="0.00" aria-label="Show image 17"><span><img src="images/book/thumbs/17.webp?v=2" alt="Black and white, turtleneck and statement jewellery" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/18.webp?v=2" data-reveal data-delay="0.12" aria-label="Show image 18"><span><img src="images/book/thumbs/18.webp?v=2" alt="Beige shirt walking through a dry field" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/19.webp?v=2" data-reveal data-delay="0.24" aria-label="Show image 19"><span><img src="images/book/thumbs/19.webp?v=2" alt="Lying back with a wooden tennis racket" loading="lazy" decoding="async"></span></button>
-      <button type="button" class="thumb" data-thumb data-full="images/book/20.webp?v=2" data-reveal data-delay="0.36" aria-label="Show image 20"><span><img src="images/book/thumbs/20.webp?v=2" alt="Portrait with a leopard-print scarf" loading="lazy" decoding="async"></span></button>
+  <!-- DETAILS: name · photo count · book download · Instagram · measurements -->
+  <section class="talent">
+    <div class="talent-left">
+      <h1 class="talent-name">Denya</h1>
+      <div class="talent-toggles">
+        <span class="talent-label">Book</span>
+        <span class="talent-count" data-strip-count aria-live="polite">01 / 20</span>
+      </div>
+      <div class="talent-downloads">
+        <a href="downloads/Denya-Book.pdf" download>Download book PDF</a>
+      </div>
+    </div>
+    <div class="talent-right">
+      <a class="talent-ig" href="https://instagram.com/denyaissad" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg> @denyaissad</a>
+      <ul class="talent-measures">
+        <li><span>Height</span> 6'2.5" // 189 cm</li>
+        <li><span>Chest</span> 97 cm</li>
+        <li><span>Waist</span> 80 cm</li>
+        <li><span>Hips</span> 100 cm</li>
+        <li><span>Shoe</span> 44 EU</li>
+        <li><span>Eyes</span> Blue</li>
+        <li><span>Hair</span> Brown</li>
+      </ul>
+      <a class="talent-contact" href="index.html#contact">Contact management</a>
     </div>
   </section>
-
-  <div class="pill-wrap">
-    <nav class="pill" aria-label="Quick links">
-      <a class="pill-name" href="index.html">Denya</a>
-      <a href="book.html">Book</a>
-      <a href="polaroids.html">Polaroids</a>
-      <a href="https://instagram.com/denyaissad" target="_blank" rel="noopener">Instagram</a>
-      <a class="pill-cta" href="index.html#contact">Contact</a>
-    </nav>
-  </div>
 
   <footer class="footer-simple">
     <span>© 2026 Denya</span>
     <a href="#top">Back to top ↑</a>
   </footer>
 
-  <script src="js/main.js?v=202612121100" defer></script>
+  <script src="js/main.js?v=202612121233" defer></script>
 </body>
 </html>

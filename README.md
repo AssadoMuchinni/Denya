@@ -79,7 +79,7 @@ To use a runway photo instead, upload it and change only the `src="..."` in that
 
 - `downloads/Denya-Book.pdf`: cover, the 23 book photos (one per page), contact + measurements page.
 - `downloads/Denya-Polaroids.pdf`: page 1 headshot comp card, page 2 all four polaroids; measurements and contact on both pages.
-- They are linked from the Book page ("Download book") and the Polaroids page ("Download polaroids & measurements").
+- They are linked from the Book page ("Download book PDF", under the name) and the Polaroids page ("Download polaroids & measurements").
 - They are made from the site's photos by `tools/make_pdfs.py`. When you change book photos, polaroids or measurements, ask Claude to run it again, or upload new PDFs with the same names.
 
 ## Changing text
