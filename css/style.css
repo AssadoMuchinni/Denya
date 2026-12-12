@@ -352,3 +352,14 @@ body.page-home.past-hero { background: var(--paper); }
   .exp-name { font-size: 16px; }
   .exp-detail { font-size: 14px; }
 }
+
+/* ---------- Download links (Book page, Polaroids page) ---------- */
+.dl-link {
+  display: inline-block; line-height: 1.9; align-self: flex-start;
+  font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase;
+  color: inherit; text-decoration: underline; text-underline-offset: 6px;
+}
+.dl-link span { font-weight: 500; color: var(--grey); white-space: nowrap; margin-left: 8px; }
+.page-book .dl-link { color: var(--cream); align-self: center; }
+.page-book .dl-link span { color: var(--muted); }
+.dl-link:hover { opacity: .7; }

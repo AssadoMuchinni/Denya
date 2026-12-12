@@ -75,6 +75,13 @@ To use a runway photo instead, upload it and change only the `src="..."` in that
 - Each page's Google title and description are the `<title>` and `<meta name="description">` lines at the top of the page.
 - `favicon.ico`, `apple-touch-icon.png` and `images/meta/icon-*.png` are the icons (browser tab, iPhone home screen).
 
+## Downloadable PDFs
+
+- `downloads/Denya-Book.pdf`: cover, the 23 book photos (one per page), contact + measurements page.
+- `downloads/Denya-Polaroids.pdf`: page 1 headshot comp card, page 2 all four polaroids; measurements and contact on both pages.
+- They are linked from the Book page ("Download book") and the Polaroids page ("Download polaroids & measurements").
+- They are made from the site's photos by `tools/make_pdfs.py`. When you change book photos, polaroids or measurements, ask Claude to run it again, or upload new PDFs with the same names.
+
 ## Changing text
 
 Open the `.html` file in any text editor (VS Code, TextEdit in plain-text mode) and change the words.
