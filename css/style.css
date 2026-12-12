@@ -360,35 +360,23 @@ body.page-home.past-hero { background: var(--paper); }
 .dl-link span { font-weight: 500; color: var(--grey); white-space: nowrap; margin-left: 8px; }
 .dl-link:hover { opacity: .7; }
 
-/* ---------- 14. Book page: agency-style photo strip + details line ----------
-   Strip = one row of photos you swipe (phone) or step through with arrows (computer).
-   Each .slide is as wide as the screen; on a computer js/main.js puts two portrait photos in one slide. */
+/* ---------- 14. Book page: agency-style portfolio ----------
+   Details line on top, then the photos going down the page, one spread per line.
+   Pair: two portrait photos side by side, same height (each photo's flex share = its width ÷ height, --r). */
 .page-book { background: var(--paper); color: var(--ink); }
-.strip-wrap { position: relative; }
-.strip {
-  display: flex; overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scrollbar-width: none;
-  height: calc(100svh - 250px); min-height: 440px; max-height: 1000px;
+.stack { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 var(--pad) 64px; }
+.spread { display: flex; gap: 10px; width: 100%; max-width: 1240px; justify-content: center; }
+.spread img { display: block; height: auto; }
+.spread.is-pair img { flex: var(--r) 1 0; width: 0; }
+.spread.is-wide img { width: 100%; }
+.spread.is-single img { width: 100%; }
+/* computer: a spread is never taller than about one screen (width = screen height × the photos' width÷height) */
+@media (min-width: 900px) {
+  .spread { max-width: min(1240px, calc(88vh * var(--sum) + 10px)); }
 }
-.strip::-webkit-scrollbar { display: none; }
-.strip[hidden] { display: none; }
-.slide {
-  flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always;
-  display: flex; justify-content: center; align-items: center; gap: 6px;
-}
-.slide img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-.slide.is-pair img { max-width: calc(50% - 3px); }
-.strip-arrow {
-  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
-  background: none; border: 0; padding: 24px 18px; cursor: pointer; color: var(--ink);
-}
-.strip-arrow--prev { left: 6px; }
-.strip-arrow--next { right: 6px; }
-.strip-arrow:hover { opacity: .55; }
-
 .talent {
   display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px 48px;
-  padding: 30px var(--pad) 56px; border-top: 1px solid #e4e4e4; margin-top: 18px;
+  padding: 34px var(--pad) 40px;
 }
 .talent-left, .talent-right { display: flex; flex-direction: column; gap: 16px; }
 .talent-right { align-items: flex-end; text-align: right; max-width: 560px; }
@@ -410,9 +398,9 @@ body.page-home.past-hero { background: var(--paper); }
 .talent-measures span { font: 600 10px/1 var(--sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--grey); margin-right: 4px; }
 
 @media (max-width: 899px) {
-  .strip { height: min(133vw, 74svh); min-height: 0; }
-  .slide { align-items: flex-start; }
-  .strip-arrow { display: none; }            /* swipe on phones */
+  .spread { flex-direction: column; gap: 10px; }          /* phones: every photo full width, one under the other */
+  .spread.is-pair img, .spread.is-single img { flex: none; width: 100%; max-width: none; }
+  .stack { padding: 0 0 48px; }
   .talent { flex-direction: column; padding-top: 22px; }
   .talent-right { align-items: flex-start; text-align: left; }
   .talent-measures { justify-content: flex-start; }
