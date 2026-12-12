@@ -23,7 +23,7 @@ INK, GREY, LIGHT = (0, 0, 0), (0.42, 0.42, 0.42), (0.85, 0.85, 0.85)
 
 MEASURES = [('Height', '6\'2.5" / 189 cm'), ('Chest', '97 cm'), ('Waist', '80 cm'), ('Hips', '100 cm'),
             ('Shoe', '44 EU'), ('Eyes', 'Blue'), ('Hair', 'Brown')]
-MGMT = 'Management: Ron  ·  ronghelfan22@gmail.com  ·  +972 52 899 1966'
+MGMT = 'Management: Ron  ·  ron.mangment@gmail.com  ·  +972 52 899 1966'
 OWN = 'Denya: +972 54 556 0296  ·  @denyaissad  ·  denyamodelling.com'
 
 
@@ -126,7 +126,7 @@ def book(out):
     spaced(c, W / 2, H / 2 + 66, 'FOR BOOKINGS AND CASTINGS', 'SansSemi', 8, 1.8, GREY, 'center')
     c.setFont('Serif', 12); c.setFillColorRGB(*INK)
     c.drawCentredString(W / 2, H / 2 + 30, 'Management: Ron')
-    c.drawCentredString(W / 2, H / 2 + 12, 'ronghelfan22@gmail.com  ·  +972 52 899 1966')
+    c.drawCentredString(W / 2, H / 2 + 12, 'ron.mangment@gmail.com  ·  +972 52 899 1966')
     c.drawCentredString(W / 2, H / 2 - 12, 'Denya: +972 54 556 0296')
     c.drawCentredString(W / 2, H / 2 - 30, '@denyaissad  ·  denyamodelling.com')
     measures_row(c, H / 2 - 110)
