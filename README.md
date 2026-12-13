@@ -23,7 +23,7 @@ Denya-website/
 
 | Place on the site                         | File                                  |
 |-------------------------------------------|---------------------------------------|
-| Home – hero (top photo)                   | `images/hero.webp`                    |
+| Home – hero (top photo)                   | `images/hero.webp` (phones) and `images/hero-wide-1920/2560/3840.webp` (computers, 16:9)                    |
 | Home – grid of 6                          | `images/home/1.webp` … `6.webp`       |
 | Home – monochrome pair (left / right)     | `images/home/mono-left.webp` / `mono-right.webp` |
 | Home – Runway section                     | `images/home/runway.webp` (or a video, see below) |

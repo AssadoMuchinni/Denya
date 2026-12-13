@@ -29,8 +29,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,900;1,8..60,400&amp;display=swap">
-  <link rel="stylesheet" href="css/style.css?v=202612121237">
-  <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css?v=202612131029">
+  <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high" media="(max-aspect-ratio: 999/1000)">
+  <link rel="preload" as="image" imagesrcset="images/hero-wide-1920.webp 1920w, images/hero-wide-2560.webp 2560w, images/hero-wide-3840.webp 3840w" imagesizes="100vw" type="image/webp" fetchpriority="high" media="(min-aspect-ratio: 1/1)">
   <!-- Tells Google who this site is about -->
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Denya","jobTitle":"Model","url":"https://denyamodelling.com/","image":"https://denyamodelling.com/images/meta/share.jpg","address":{"@type":"PostalAddress","addressLocality":"Tel Aviv","addressCountry":"IL"},"sameAs":["https://www.instagram.com/denyaissad/"]}
@@ -52,7 +53,12 @@
        then the sharp photo fades in. To change the photo, replace images/hero.webp
        (and ask Claude to regenerate the tiny blurred copy, or delete the style="..." part). -->
   <section class="hero" style="background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAkABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDs2t/ao2t/aqh8Wab6Sf8AfNNPivTfST/vmn7VC9myy1t7UVTPirTfST/vmin7VC9mzi9zdnH50Zm7Ov51irOo9alW5UdzXFynZzGt/pXZl/Ois5bxB/FRS5WO6GxWkJ6rVyLT7c9UooptgkXItKtG6x0UUVm2y7I//9k=)">
-    <img class="hero-img" src="images/hero.webp" width="1024" height="1536" alt="Denya in a beige shirt walking through a dry field" fetchpriority="high" decoding="async" onload="this.classList.add('is-loaded')">
+    <!-- Wide screens (computer, tablet sideways) get the 16:9 photo, in 3 sizes so each screen downloads only what it needs.
+         Tall screens (phones) get the tall photo images/hero.webp. -->
+    <picture>
+      <source media="(min-aspect-ratio: 1/1)" type="image/webp" srcset="images/hero-wide-1920.webp 1920w, images/hero-wide-2560.webp 2560w, images/hero-wide-3840.webp 3840w" sizes="100vw">
+      <img class="hero-img" src="images/hero.webp" width="1024" height="1536" alt="Denya in a beige shirt walking through a dry field" fetchpriority="high" decoding="async" onload="this.classList.add('is-loaded')">
+    </picture>
     <div class="scrim" aria-hidden="true"></div>
   <header class="site-header site-header--overlay">
     <button type="button" class="menu-btn" data-menu-open aria-label="Open menu"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h22"/></svg></button>
@@ -172,6 +178,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612121237" defer></script>
+  <script src="js/main.js?v=202612131029" defer></script>
 </body>
 </html>
