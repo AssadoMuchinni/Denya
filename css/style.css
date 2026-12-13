@@ -329,6 +329,9 @@ button { font: inherit; color: inherit; }
 }
 .runway-media video { width: 100%; }
 @media (max-width: 760px) { .runway { padding: 64px var(--pad) 80px; } .runway-media img, .runway-media video { max-height: none; width: 100%; } }
+/* runway photo at half its earlier size (computer: half the height; phone: half the width) */
+.runway-media img { max-height: 44vh; }
+@media (max-width: 760px) { .runway-media img { width: 50%; } }
 
 /* ---------- Home: phone browser bars take the hero's colour ----------
    Safari on iPhone colours the strip behind the clock and the bottom bar from the
