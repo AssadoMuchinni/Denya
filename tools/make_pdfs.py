@@ -21,7 +21,7 @@ W, H = 595.28, 841.89          # A4 portrait, in points (1 pt = 1/72 inch)
 M = 40                          # page margin
 INK, GREY, LIGHT = (0, 0, 0), (0.42, 0.42, 0.42), (0.85, 0.85, 0.85)
 
-MEASURES = [('Height', '6\'2" / 188 cm'), ('Chest', '97 cm'), ('Waist', '80 cm'), ('Hips', '98 cm'),
+MEASURES = [('Height', '6\'2" / 188 cm'), ('Chest', '97 cm'), ('Waist', '80 cm'), ('Hips', '97 cm'),
             ('Shoe', '44 EU'), ('Eyes', 'Blue'), ('Hair', 'Brown')]
 MGMT = 'Management: Ron  ·  ron.mangment@gmail.com  ·  +972 52 899 1966'
 OWN = 'Denya: +972 54 556 0296  ·  @denyaissad  ·  denyamodelling.com'
