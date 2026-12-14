@@ -33,11 +33,19 @@
     menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
   }
 
-  /* ---------- 2. Scroll effects ---------- */
-  var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  /* ---------- 2. Photos: a quiet fade when each one finishes loading ----------
+     Agency and magazine sites keep photos still: no sliding or popping on scroll.
+     A photo that is not loaded yet starts invisible and fades in over 0.8 s once it arrives;
+     a photo the browser already has shows straight away. (The hero has its own fade.) */
+  Array.prototype.slice.call(document.querySelectorAll('img:not(.hero-img)')).forEach(function (img) {
+    if (img.complete && img.naturalWidth) { return; }
+    img.classList.add('fade-in');
+    var done = function () { img.classList.add('is-loaded'); };
+    img.addEventListener('load', done); img.addEventListener('error', done);
+  });
+
+  /* ---------- 2b. Scroll effects (the Home polaroid only) ---------- */
   var hero = document.querySelector('[data-parallax="hero"]');
-  var pair = document.querySelector('[data-pair]');
-  var pairImgs = pair ? pair.querySelectorAll('[data-pair-img]') : [];
   var pol = document.querySelector('[data-pol]');
   var polFrame = pol ? pol.querySelector('.pol-frame') : null;
   var polBtn = pol ? pol.querySelector('.pol-btn') : null;
@@ -45,29 +53,10 @@
   function update() {
     var vh = window.innerHeight || 900;
 
-    // photos rise in as they come into view
-    reveals.forEach(function (el) {
-      var top = el.getBoundingClientRect().top;
-      var delay = parseFloat(el.getAttribute('data-delay') || '0');
-      var r = ease(clamp((vh - top) / (vh * 0.4) - delay));
-      el.style.opacity = r.toFixed(3);
-      el.style.transform = 'translateY(' + Math.round((1 - r) * 80) + 'px)';
-    });
-
     // hero photo drifts slower than the page
     if (hero) {
       var y = Math.min(160, Math.max(0, window.scrollY * 0.25));
       hero.style.transform = 'translateY(' + Math.round(y) + 'px)';
-    }
-
-    // the two black-and-white photos move against each other
-    if (pair) {
-      var pr = pair.getBoundingClientRect();
-      var sp = clamp((vh - pr.top) / (vh + pr.height));
-      pairImgs.forEach(function (img) {
-        var dir = parseFloat(img.getAttribute('data-pair-img'));
-        img.style.transform = 'translateY(' + Math.round((0.5 - sp) * 140 * dir) + 'px)';
-      });
     }
 
     // the polaroid: grows 50%, turns black and white, then shows the button
