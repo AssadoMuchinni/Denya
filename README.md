@@ -16,7 +16,7 @@ Denya-website/
     ├── hero.webp     the big photo at the top of Home
     ├── home/         1.webp … 6.webp (grid of 6) + mono-left/right.webp
     ├── book/         01.webp … 23.webp (+ thumbs/ = small copies for the grid)
-    └── polaroids/    01.webp … 08.webp
+    └── polaroids/    01.webp … 04.webp
 ```
 
 ## Which photo goes where
@@ -30,7 +30,7 @@ Denya-website/
 | Home – polaroid that grows + button       | `images/polaroids/01.webp`            |
 | Book page – big viewer                    | `images/book/01.webp` … `23.webp`     |
 | Book page – small thumbnails              | `images/book/thumbs/01.webp` … `23.webp` |
-| Polaroids page                            | `images/polaroids/01.webp` … `08.webp` |
+| Polaroids page                            | `images/polaroids/01.webp` … `04.webp` |
 
 ## Changing a photo
 
@@ -78,7 +78,7 @@ To use a runway photo instead, upload it and change only the `src="..."` in that
 ## Downloadable PDFs
 
 - `downloads/Denya-Book.pdf`: cover, the 23 book photos (one per page), contact + measurements page.
-- `downloads/Denya-Polaroids.pdf`: page 1 headshot comp card, pages 2–3 all eight polaroids (4 per page); measurements and contact on every page.
+- `downloads/Denya-Polaroids.pdf`: page 1 headshot comp card, page 2 all four polaroids; measurements and contact on every page.
 - They are linked from the Book page ("Download book PDF", under the name) and the Polaroids page ("Download polaroids & measurements").
 - They are made from the site's photos by `tools/make_pdfs.py`. When you change book photos, polaroids or measurements, ask Claude to run it again, or upload new PDFs with the same names.
 
