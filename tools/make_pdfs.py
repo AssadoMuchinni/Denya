@@ -23,7 +23,7 @@ INK, GREY, LIGHT = (0, 0, 0), (0.42, 0.42, 0.42), (0.85, 0.85, 0.85)
 
 MEASURES = [('Height', '6\'2.5" / 189 cm'), ('Chest', '97 cm'), ('Waist', '80 cm'), ('Hips', '97 cm'),
             ('Shoe', '44 EU'), ('Eyes', 'Blue'), ('Hair', 'Brown')]
-MGMT = 'Management: Ron  ·  ron.mangment@gmail.com  ·  +972 52 899 1966'
+MGMT = 'Assistant: Ron  ·  ron.mangment@gmail.com  ·  +972 52 899 1966'
 OWN = 'Denya: +972 54 556 0296  ·  @denyaissad  ·  denyamodelling.com'
 
 
@@ -85,16 +85,18 @@ def polaroids(out):
     c.drawImage(img, (W - w) / 2, bottom + (top - bottom - h) / 2, w, h)
     measures_row(c, M + 52); contact_footer(c)
     c.showPage()
-    # page 2: all polaroids in a 2 × 2 grid, measurements again
-    header(c, 'POLAROIDS')
+    # next pages: all polaroids, 4 per page in a 2 × 2 grid, measurements again
     gap = 12; top = H - M - 64; bottom = M + 96
     cell_w = (W - 2 * M - gap) / 2; cell_h = (top - bottom - gap) / 2
-    for i, p in enumerate(pols[:4]):
-        img, size = jpeg(p, 1400); w, h = fit(size, cell_w, cell_h)
-        cx = M + (i % 2) * (cell_w + gap); cy = top - (i // 2 + 1) * cell_h - (i // 2) * gap
-        c.drawImage(img, cx + (cell_w - w) / 2, cy + (cell_h - h) / 2, w, h)
-    measures_row(c, M + 52); contact_footer(c)
-    c.showPage(); c.save()
+    for start in range(0, len(pols), 4):
+        header(c, 'POLAROIDS')
+        for i, p in enumerate(pols[start:start + 4]):
+            img, size = jpeg(p, 1400); w, h = fit(size, cell_w, cell_h)
+            cx = M + (i % 2) * (cell_w + gap); cy = top - (i // 2 + 1) * cell_h - (i // 2) * gap
+            c.drawImage(img, cx + (cell_w - w) / 2, cy + (cell_h - h) / 2, w, h)
+        measures_row(c, M + 52); contact_footer(c)
+        c.showPage()
+    c.save()
 
 
 # ---------------- Book ----------------
@@ -135,6 +137,8 @@ def book(out):
 
 if __name__ == '__main__':
     os.makedirs('downloads', exist_ok=True)
-    polaroids('downloads/Denya-Polaroids.pdf'); book('downloads/Denya-Book.pdf')
+    import sys
+    if 'polaroids' in sys.argv or len(sys.argv) == 1: polaroids('downloads/Denya-Polaroids.pdf')
+    if 'book' in sys.argv or len(sys.argv) == 1: book('downloads/Denya-Book.pdf')
     for f in sorted(glob.glob('downloads/*.pdf')):
         print(f, round(os.path.getsize(f) / 1e6, 2), 'MB')
