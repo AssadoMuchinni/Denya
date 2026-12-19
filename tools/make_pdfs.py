@@ -24,7 +24,7 @@ INK, GREY, LIGHT = (0, 0, 0), (0.42, 0.42, 0.42), (0.85, 0.85, 0.85)
 MEASURES = [('Height', '6\'2.5" / 189 cm'), ('Chest', '97 cm'), ('Waist', '80 cm'), ('Hips', '97 cm'),
             ('Shoe', '44 EU'), ('Eyes', 'Blue'), ('Hair', 'Brown')]
 MGMT = 'Assistant: Ron  ·  ron.mangment@gmail.com  ·  +972 52 899 1966'
-OWN = 'Denya: +972 54 556 0296  ·  @denyaissad  ·  denyamodelling.com'
+OWN = 'Denya: +972 54 556 0296  ·  @denyaissad  ·  assadomuchinni.github.io/Denya'
 
 
 def jpeg(path, long_side=1600, q=85):
@@ -71,7 +71,7 @@ def header(c, sub):
 
 
 def meta(c, title):
-    c.setTitle(title); c.setAuthor('Denya'); c.setSubject('Model, Tel Aviv'); c.setCreator('denyamodelling.com')
+    c.setTitle(title); c.setAuthor('Denya'); c.setSubject('Model, Tel Aviv'); c.setCreator('assadomuchinni.github.io/Denya')
 
 
 # ---------------- Polaroids ----------------
@@ -111,7 +111,7 @@ def book(out):
         c.setFillColorRGB(0, 0, 0, alpha=0.012); c.rect(0, 0, W, 4.5 * (60 - k), stroke=0, fill=1)
     c.setFillAlpha(1); c.setFillColorRGB(1, 1, 1); c.setFont('SerifBlack', 64); c.drawString(M, 110, 'DENYA:')
     spaced(c, M + 2, 80, 'BOOK  ·  MODEL BASED IN TEL AVIV', 'SansSemi', 9, 1.8, (1, 1, 1))
-    spaced(c, M + 2, 60, 'DENYAMODELLING.COM', 'Sans', 8, 1.6, (0.9, 0.9, 0.9))
+    spaced(c, M + 2, 60, 'ASSADOMUCHINNI.GITHUB.IO/DENYA', 'Sans', 8, 1.6, (0.9, 0.9, 0.9))
     c.showPage()
     # one photo per page, as large as the page allows
     n = len(photos)
@@ -130,7 +130,7 @@ def book(out):
     c.drawCentredString(W / 2, H / 2 + 30, 'Management: Ron')
     c.drawCentredString(W / 2, H / 2 + 12, 'ron.mangment@gmail.com  ·  +972 52 899 1966')
     c.drawCentredString(W / 2, H / 2 - 12, 'Denya: +972 54 556 0296')
-    c.drawCentredString(W / 2, H / 2 - 30, '@denyaissad  ·  denyamodelling.com')
+    c.drawCentredString(W / 2, H / 2 - 30, '@denyaissad  ·  assadomuchinni.github.io/Denya')
     measures_row(c, H / 2 - 110)
     c.showPage(); c.save()
 

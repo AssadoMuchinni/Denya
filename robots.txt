@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://denyamodelling.com/sitemap.xml
+Sitemap: https://assadomuchinni.github.io/Denya/sitemap.xml
